@@ -106,7 +106,26 @@ document.querySelector(".menu-button").addEventListener("click", (event) => {
 document.querySelectorAll(".nav a").forEach((link) => {
   link.addEventListener("click", () => {
     document.querySelector(".nav").classList.remove("open");
+    const menuButton = document.querySelector(".menu-button");
+    if (menuButton) menuButton.setAttribute("aria-expanded", "false");
   });
+});
+
+document.addEventListener("click", (event) => {
+  const nav = document.querySelector(".nav");
+  const menuButton = document.querySelector(".menu-button");
+  if (!nav?.classList.contains("open")) return;
+  if (nav.contains(event.target) || menuButton?.contains(event.target)) return;
+  nav.classList.remove("open");
+  menuButton?.setAttribute("aria-expanded", "false");
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 900) {
+    const nav = document.querySelector(".nav");
+    nav?.classList.remove("open");
+    document.querySelector(".menu-button")?.setAttribute("aria-expanded", "false");
+  }
 });
 
 function buildWhatsAppMessage() {
@@ -252,4 +271,4 @@ chatWidget.querySelectorAll("[data-chat]").forEach((button) => {
   });
 });
 
-openChat();
+closeChat();
