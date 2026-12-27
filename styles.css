@@ -22,6 +22,23 @@ button {
 
 a { cursor: pointer; }
 
+.header a,
+.nav a,
+footer a,
+.hero-actions a,
+.cta-banner a,
+.cart-empty a {
+  position: relative;
+  z-index: 120;
+  pointer-events: auto;
+}
+
+footer a {
+  display: block;
+  min-height: 24px;
+  line-height: 24px;
+}
+
 .topbar { height: 34px; display: flex; align-items: center; justify-content: center; gap: 18px; background: var(--green-dark); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
 .topbar-separator { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; }
 .header { height: 86px; max-width: 1240px; margin: auto; padding: 0 28px; display: flex; align-items: center; position: relative; z-index: 20; }

@@ -111,6 +111,21 @@ document.querySelectorAll(".nav a").forEach((link) => {
   });
 });
 
+document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    closeCart();
+
+    const nav = document.querySelector(".nav");
+    nav?.classList.remove("open");
+    document.querySelector(".menu-button")?.setAttribute("aria-expanded", "false");
+
+    window.location.assign(link.href);
+  });
+});
+
 document.addEventListener("click", (event) => {
   const nav = document.querySelector(".nav");
   const menuButton = document.querySelector(".menu-button");
